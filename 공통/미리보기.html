@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>오토알루미늄 공통 모션</title>
+<!-- 미리보기 전용 : 아임웹에서는 기본 설정의 Pretendard 가 이미 적용돼 있어 넣지 않는다 -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+body{margin:0;font-family:Pretendard,system-ui,sans-serif;color:var(--oa-ink);background:#fff;word-break:keep-all}
+.demo-hero{min-height:100vh;background:#1a1a1a;color:#fff;display:flex;align-items:center}
+.demo-wrap{max-width:1240px;margin:0 auto;padding:0 clamp(20px,5vw,80px);width:100%;box-sizing:border-box}
+.demo-hero h1{margin:0;font-size:clamp(32px,4.2vw,60px);line-height:1.24;letter-spacing:-.03em;font-weight:700}
+.demo-hero p{margin:20px 0 0;font-size:clamp(16px,1.3vw,19px);line-height:1.65;color:#cfcfcf}
+.demo-hero .btns{margin-top:40px}
+.demo-sec{padding:clamp(96px,10vw,160px) 0}
+.demo-sec.mist{background:#f2f2f2}
+.demo-sec h2{margin:0;font-size:clamp(26px,3vw,44px);line-height:1.24;letter-spacing:-.03em}
+.demo-sec .lead{margin:16px 0 0;font-size:clamp(16px,1.3vw,19px);line-height:1.65;color:#555}
+.demo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:56px}
+.demo-card{background:#fff;border:1px solid #d6d6d6}
+.demo-card .ph{aspect-ratio:4/3;background:#e4e4e4}
+.demo-card .bd{padding:24px}
+.demo-card h3{margin:0;font-size:22px;letter-spacing:-.02em}
+.demo-card p{margin:8px 0 0;color:#555;line-height:1.6}
+@media (max-width:1024px){.demo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.demo-grid{grid-template-columns:1fr}}
+</style>
+<!-- ============================================================
+  오토알루미늄 공통 코드 ① — 아임웹 "헤더 코드"(<head>)에 붙여 넣기
+  · 색 토큰 · "자세히 보기" 버튼 · 등장 모션(CSS)
+  · 글꼴은 아임웹 기본 설정(Pretendard)을 그대로 쓴다 — font-family 를 쓰지 않는다
+  · 등장 모션 값은 hd-marinesolutiontech.com 메인과 같다
+    (거리 80rem · 1초 · ease · 화면 75% 지점 · 0.15초 간격, rem = 화면 폭 비례)
+============================================================ -->
+<script>document.documentElement.classList.add('oa-motion');</script>
+<style>
+:root{
+  --oa-ink:#1a1a1a;          /* 검은색 텍스트 */
+  --oa-key:#EF3F3E;          /* 키컬러 */
+  --oa-white:#ffffff;
+  /* 참고 사이트의 rem(화면 폭 비례) 그대로 : 80rem 이동 거리 */
+  --oa-rise:4.16vw;          /* 1025px 이상 : 80 × 0.052vw */
+}
+@media (max-width:1024px){ :root{ --oa-rise:10.4vw; } }   /* 80 × 0.13vw */
+@media (max-width:600px){  :root{ --oa-rise:22.4vw; } }   /* 80 × 0.28vw */
+
+/* ── "자세히 보기" 버튼 ─────────────────────────────
+   <a class="oa-more" href="#">
+     <span class="oa-more__txt">자세히 보기</span>
+     <span class="oa-more__circle" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span>
+   </a>
+   어두운 배경 = 기본(흰색) · 밝은 배경 = class="oa-more oa-more--ink" */
+.oa-more{
+  display:inline-flex;align-items:center;gap:16px;
+  color:var(--oa-white);text-decoration:none;
+  font-size:16px;font-weight:500;line-height:1.1;letter-spacing:-.01em;
+  -webkit-tap-highlight-color:transparent;
+}
+.oa-more--ink{color:var(--oa-ink)}
+.oa-more__circle{
+  flex:none;width:48px;height:48px;border-radius:50%;
+  display:grid;place-items:center;
+  border:1px solid currentColor;
+  transition:background-color .35s ease,border-color .35s ease,color .35s ease;
+}
+.oa-more__circle svg{
+  width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;
+  stroke-linecap:round;stroke-linejoin:round;
+  transition:transform .35s ease;
+}
+.oa-more:hover .oa-more__circle,
+.oa-more:focus-visible .oa-more__circle{
+  background-color:var(--oa-key);border-color:var(--oa-key);color:var(--oa-white);
+}
+.oa-more:hover .oa-more__circle svg,
+.oa-more:focus-visible .oa-more__circle svg{transform:translateX(3px)}
+.oa-more:focus-visible{outline:2px solid currentColor;outline-offset:6px}
+@media (max-width:1024px){
+  .oa-more{font-size:15px;gap:14px}
+  .oa-more__circle{width:44px;height:44px}
+}
+
+/* ── 등장 모션 ① 메인 텍스트(첫 화면) ─────────────────
+   <div class="oa-intro">
+     <h1>
+       <span class="oa-line"><span>제목 첫 줄</span></span>   ← 줄마다 가림막 안에서 아래 → 위로 밀려 올라온다
+       <span class="oa-line"><span>제목 둘째 줄</span></span>
+     </h1>
+     <p class="oa-intro-up">설명 문장</p>                   ← 80rem 아래에서 올라온다
+     <div class="oa-intro-up">버튼</div>
+   </div>
+   페이지가 다 열리고 0.2초 뒤 함께 시작 */
+.oa-line{display:block}
+.oa-motion .oa-line{overflow:hidden}
+.oa-motion .oa-line>span{
+  display:block;opacity:0;transform:translateY(100%);
+  transition:transform 1s ease-out,opacity 1s ease;
+}
+.oa-motion .oa-intro-up{
+  opacity:0;transform:translate3d(0,var(--oa-rise),0);
+  transition:transform 1s ease-out,opacity 1s ease-out;
+}
+.oa-motion .oa-intro.is-active .oa-line>span,
+.oa-motion .oa-intro.is-active .oa-intro-up{opacity:1;transform:none}
+
+/* ── 등장 모션 ② 콘텐츠(스크롤) ─────────────────────
+   class="oa-reveal"              요소 하나가 통째로 올라온다
+   class="oa-reveal oa-each"      바로 아래 자식들이 0.15초씩 차례로 올라온다
+   부모 class="oa-cols-3" + 자식 class="oa-reveal"   3단 목록(줄마다 0 · 0.15 · 0.3초)
+   부모 class="oa-cols-2" + 자식 class="oa-reveal"   2단 목록(0 · 0.15초) */
+.oa-motion .oa-reveal:not(.oa-each),
+.oa-motion .oa-reveal.oa-each>*{
+  opacity:0;transform:translate3d(0,var(--oa-rise),0);
+  transition:transform 1s ease,opacity 1s ease;
+}
+.oa-motion .oa-reveal.is-active:not(.oa-each),
+.oa-motion .oa-reveal.oa-each.is-active>*{opacity:1;transform:none}
+
+.oa-reveal.oa-each>*:nth-child(2){transition-delay:.15s}
+.oa-reveal.oa-each>*:nth-child(3){transition-delay:.3s}
+.oa-reveal.oa-each>*:nth-child(4){transition-delay:.45s}
+.oa-reveal.oa-each>*:nth-child(5){transition-delay:.6s}
+.oa-reveal.oa-each>*:nth-child(6){transition-delay:.75s}
+.oa-reveal.oa-each>*:nth-child(7){transition-delay:.9s}
+.oa-reveal.oa-each>*:nth-child(8){transition-delay:1.05s}
+
+.oa-cols-3>.oa-reveal:nth-child(3n-1){transition-delay:.15s}
+.oa-cols-3>.oa-reveal:nth-child(3n){transition-delay:.3s}
+.oa-cols-2>.oa-reveal:nth-child(2n){transition-delay:.15s}
+@media (max-width:1024px){
+  .oa-cols-3>.oa-reveal:nth-child(3n-1),
+  .oa-cols-3>.oa-reveal:nth-child(3n){transition-delay:0s}
+  .oa-cols-3>.oa-reveal:nth-child(2n-1){transition-delay:.15s}
+  .oa-cols-3>.oa-reveal:nth-child(2n){transition-delay:.3s}
+}
+@media (max-width:600px){
+  .oa-cols-3>.oa-reveal:nth-child(n),
+  .oa-cols-2>.oa-reveal:nth-child(n){transition-delay:0s}
+}
+
+/* 움직임 줄이기(OS 설정)를 켠 사람에게는 바로 보여 준다 */
+@media (prefers-reduced-motion:reduce){
+  .oa-motion .oa-line>span,
+  .oa-motion .oa-intro-up,
+  .oa-motion .oa-reveal:not(.oa-each),
+  .oa-motion .oa-reveal.oa-each>*{opacity:1;transform:none;transition:none}
+}
+</style>
+
+</head>
+<body>
+<section class="demo-hero">
+  <div class="demo-wrap oa-intro">
+    <h1><span class="oa-line"><span>스케치 한 장으로,</span></span><span class="oa-line"><span>알루미늄 프로파일 프레임까지</span></span></h1>
+    <p class="oa-intro-up">도면이 없어도 괜찮습니다. 콘셉트 이미지나 손 그림으로 상담을 시작하세요</p>
+    <div class="btns oa-intro-up">
+      <a class="oa-more" href="#"><span class="oa-more__txt">자세히 보기</span><span class="oa-more__circle" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span></a>
+    </div>
+  </div>
+</section>
+<section class="demo-sec">
+  <div class="demo-wrap">
+    <div class="oa-reveal oa-each">
+      <h2>알루미늄 제작, 전 과정이 원스톱으로 진행됩니다</h2>
+      <p class="lead">생산은 사양에 맞는 협력 공장에서, 도면 변경과 품질검사는 오토알루미늄이 직접 합니다</p>
+      <p style="margin:40px 0 0"><a class="oa-more oa-more--ink" href="#"><span class="oa-more__txt">자세히 보기</span><span class="oa-more__circle" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span></a></p>
+    </div>
+  </div>
+</section>
+<section class="demo-sec mist">
+  <div class="demo-wrap">
+    <h2 class="oa-reveal">장비 프레임부터 매장 가구까지</h2>
+    <div class="demo-grid oa-cols-3">
+      <div class="demo-card oa-reveal"><div class="ph"></div><div class="bd"><h3>유압 장비 프레임 제작</h3><p>바닥부터 세운 조립 과정</p></div></div>
+      <div class="demo-card oa-reveal"><div class="ph"></div><div class="bd"><h3>기계커버 제작</h3><p>물류 자동화 프로젝트 긴급 납기 대응 사례</p></div></div>
+      <div class="demo-card oa-reveal"><div class="ph"></div><div class="bd"><h3>작업대 제작</h3><p>장애인 재활센터 맞춤 제작 사례</p></div></div>
+      <div class="demo-card oa-reveal"><div class="ph"></div><div class="bd"><h3>의류수거함 제작</h3><p>견적가보다 먼저 봐야 할 것</p></div></div>
+      <div class="demo-card oa-reveal"><div class="ph"></div><div class="bd"><h3>포토이즘 가구 시즌-3</h3><p>당산점 프로젝트</p></div></div>
+      <div class="demo-card oa-reveal"><div class="ph"></div><div class="bd"><h3>포토이즘 가구 제작</h3><p>광주·평택 프로젝트 시즌 2</p></div></div>
+    </div>
+  </div>
+</section>
+<!-- ============================================================
+  오토알루미늄 공통 코드 ② — 아임웹 "바디 코드"(</body> 바로 앞)에 붙여 넣기
+  · 등장 모션 실행 — 라이브러리 없이 순수 JS
+  · 콘텐츠 : 요소 위쪽이 (화면 위에서 75% + 60rem) 선에 닿으면 한 번만 켠다
+    = 참고 사이트 ScrollTrigger start "top-=60rem 75%" · once:true 와 같다
+  · 메인 텍스트 : 페이지가 다 열리고 0.2초 뒤 켠다(참고 사이트 loadedTime 200)
+============================================================ -->
+<script>
+(function () {
+  if (window.__oaMotion) return;            /* 두 번 붙여 넣어도 한 번만 */
+  window.__oaMotion = true;
+
+  var root = document.documentElement;
+  root.classList.add('oa-motion');
+
+  /* 참고 사이트의 rem 1개 = 화면 폭 × 0.052%(1025px↑) · 0.13%(601~1024) · 0.28%(600↓) */
+  function rem(n) {
+    var w = window.innerWidth;
+    return n * w * (w > 1024 ? 0.00052 : w > 600 ? 0.0013 : 0.0028);
+  }
+
+  /* ── 콘텐츠 등장 ──
+     시작선 = 화면 위에서 75% + 60rem. 요소 위쪽이 시작선보다 위로 오면 켠다.
+     빠르게 건너뛰어 이미 지나친 요소도 같이 켠다(안 켜진 채로 남지 않게) */
+  var items = [], line = 0, ticking = false;
+  function measure() {
+    line = window.innerHeight * 0.75 + rem(60);
+  }
+  function check() {
+    ticking = false;
+    if (!items.length) return;
+    items = items.filter(function (el) {
+      if (el.getBoundingClientRect().top <= line) {
+        el.classList.add('is-active');
+        return false;
+      }
+      return true;
+    });
+  }
+  function onScroll() {
+    if (!ticking) { ticking = true; requestAnimationFrame(check); }
+  }
+  function watch() {
+    items = Array.prototype.slice.call(document.querySelectorAll('.oa-reveal:not(.is-active)'));
+    measure();
+    check();
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  /* ── 메인 텍스트 등장 ── */
+  var loaded = false;
+  function intro() {
+    loaded = true;
+    setTimeout(function () {
+      document.querySelectorAll('.oa-intro:not(.is-active)').forEach(function (el) {
+        el.classList.add('is-active');
+      });
+    }, 200);
+  }
+
+  /* 폭이 바뀔 때만 다시 잰다(모바일 주소창 높이 변화는 무시) */
+  var lastW = window.innerWidth, t;
+  window.addEventListener('resize', function () {
+    if (window.innerWidth === lastW) return;
+    lastW = window.innerWidth;
+    clearTimeout(t);
+    t = setTimeout(watch, 150);
+  });
+
+  /* 아임웹이 나중에 그리는 위젯도 잡는다 */
+  if ('MutationObserver' in window) {
+    var mt;
+    new MutationObserver(function () {
+      clearTimeout(mt);
+      mt = setTimeout(function () { watch(); if (loaded) intro(); }, 100);
+    }).observe(document.body, { childList: true, subtree: true });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', watch);
+  } else {
+    watch();
+  }
+  if (document.readyState === 'complete') intro();
+  else window.addEventListener('load', intro);
+
+  /* 섹션 코드에서 다시 부를 때 : window.oaMotion.refresh() */
+  window.oaMotion = { refresh: function () { watch(); intro(); } };
+})();
+</script>
+
+</body>
+</html>

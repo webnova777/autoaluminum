@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>M-02 미리보기</title>
+<!-- 미리보기 전용 : 아임웹에서는 기본 설정의 Pretendard 가 이미 적용돼 있다 -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>body{margin:0;font-family:Pretendard,system-ui,sans-serif;word-break:keep-all}
+.pv{height:100vh;display:grid;place-items:center;background:#1a1a1a;color:#cfcfcf;font-size:15px;text-align:center;line-height:1.6}
+.pv.after{background:#f2f2f2;color:#555}</style></head>
+<body>
+<div class="pv">M-01 자리(미리보기용)<br>아래로 스크롤하세요</div>
+<!-- ============================================================
+  오토알루미늄 M-02 GIVE BACK
+  · 아임웹 코드 위젯 하나에 통째로 붙여 넣기 · 사진은 esmplus 주소
+  · 글꼴은 아임웹 기본(Pretendard) — font-family 를 쓰지 않는다
+  · 움직임 (화면 고정 안에서 스크롤에 맞춰)
+      1단계 = hd-marinesolutiontech.com about 섹션
+        ① 1줄 와이프 ② 2줄 와이프 ③ 사진 두 장 동시에 벌어짐 → 멈춤(75vh)
+        구간마다 25vh · power2.out · 스크롤 따라붙기 1.4초(scrub 1.4)
+      2단계 = hanwhaocean.com Who we are 섹션 ③ ④
+        ④ "기부" 사진이 제자리에서 화면 전체로 커짐 — 112.5vh · 직선 · 스크롤에 바로 묶임(scrub true)
+           → 멈춤(50vh) — 사진만 꽉 찬 채로
+        ⑤ 문구(위) · 버튼(선반 아래)이 함께 나타남 — 125vh · power1.out
+           → 멈춤(40vh) — 문구 · 버튼이 다 보인 채로
+        ⑥ 그대로 고정된 채 다음 섹션(M-03)이 아래에서 덮으며 올라옴 — 100vh
+  · 고정 길이(--m02-run)는 JS 가 아래 숫자들을 더해 자동으로 넣는다 — CSS 값은 고치지 않아도 된다
+============================================================ -->
+<section class="oa-m02" id="oa-m02">
+  <div class="oa-m02__stage">
+    <h2 class="oa-m02__title" aria-label="오토알루미늄과의 거래는, 기부로 이어집니다">
+      <span class="oa-m02__line oa-m02__line--1" aria-hidden="true">
+        <span class="oa-m02__mask">
+          <span class="oa-m02__row">
+            <span class="oa-m02__word">오토알루미늄과의</span>
+            <span class="oa-m02__grp">
+              <span class="oa-m02__word">거래</span>
+              <span class="oa-m02__pic">
+                <!-- ▼ 사진 주소 1 : 명함을 건네는 사진 -->
+                <img src="https://ai.esmplus.com/aryatty/autoaluminum/m02-deal.jpg" alt="" loading="eager" decoding="async">
+              </span>
+              <span class="oa-m02__word">는,</span>
+            </span>
+          </span>
+        </span>
+      </span>
+      <span class="oa-m02__line oa-m02__line--2" aria-hidden="true">
+        <span class="oa-m02__mask">
+          <span class="oa-m02__row">
+            <span class="oa-m02__grp">
+              <span class="oa-m02__word">기부</span>
+              <span class="oa-m02__pic oa-m02__pic--give">
+                <!-- ▼ 사진 주소 2 : 새싹 사진(큰 원본) — 아래 사진 주소 3 과 같은 주소 -->
+                <img class="oa-m02__giveimg" src="https://ai.esmplus.com/aryatty/autoaluminum/m02-giveback_full.jpg" alt="" loading="eager" decoding="async">
+              </span>
+              <span class="oa-m02__word">로 이어집니다</span>
+            </span>
+          </span>
+        </span>
+      </span>
+    </h2>
+
+    <!-- 화면 전체로 커지는 사진 — "기부" 사진 자리 위에 따로 떠 있는 상자 -->
+    <div class="oa-m02__zoom" aria-hidden="true">
+      <!-- ▼ 사진 주소 3 : 새싹 사진(큰 원본) -->
+      <img class="oa-m02__giveimg" src="https://ai.esmplus.com/aryatty/autoaluminum/m02-giveback_full.jpg" alt="" loading="eager" decoding="async">
+    </div>
+
+    <div class="oa-m02__copy">
+      <p class="oa-m02__copy-title">GIVE BACK</p>
+      <p class="oa-m02__copy-text">영업이익의 3%를 적립해 도움이 필요한 곳에 후원합니다</p>
+    </div>
+
+    <!-- 버튼 — 사진 속 선반 바로 아래 가운데 -->
+    <div class="oa-m02__cta">
+      <a class="oa-m02__more" href="https://www.autoaluminium.co.kr/notice">
+        <span class="oa-m02__more-txt">GIVE BACK 소식</span>
+        <span class="oa-m02__more-circle" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+/* 크기 — 참고 사이트 rem(화면 폭 비례) 그대로 : 글자 64 · 사진 142×80 · 간격 15 · 모서리 8 */
+.oa-m02{
+  --m02-ink:#1a1a1a;
+  --m02-key:#EF3F3E;
+  --m02-bg:#ffffff;
+  --m02-fs:3.328vw;          /* 64rem × 0.052vw */
+  --m02-pw:7.384vw;          /* 사진 폭 142rem */
+  --m02-ph:4.16vw;           /* 사진 높이 80rem */
+  --m02-gap:.78vw;           /* 단어 ↔ 사진 간격 15rem */
+  --m02-radius:.416vw;       /* 사진 모서리 8rem */
+  --m02-copy-top:10%;        /* 문구 위치(화면 위에서) — 새싹을 가리지 않는 높이 */
+  --m02-gb-fs:calc(var(--m02-fs) * 1.35);   /* GIVE BACK 제목 크기 — 위 메인 문구의 1.35배 */
+  --m02-text-fs:max(15px,1.04vw);           /* 한글 문구 크기 */
+  --m02-gb-ink:#3D2B22;      /* GIVE BACK 사진 위 글자색 — 사진 그림자에서 뽑은 웜 브라운(배경 대비 7.5:1) */
+  --m02-gb-sub:#4A3427;      /* 한글 문구 — 다크 모카(배경 대비 6.5:1) */
+  --m02-vh:1vh;              /* JS 가 폭이 바뀔 때만 다시 잰다 */
+  --m02-run:577.5;           /* 고정되는 스크롤 길이(vh) — JS 가 자동으로 다시 넣는다(아래 JS 숫자들의 합) */
+  position:relative;
+  height:calc(var(--m02-vh) * (100 + var(--m02-run)));
+  background:var(--m02-bg);
+  color:var(--m02-ink);
+}
+@media (max-width:1024px){
+  .oa-m02{ --m02-fs:4.16vw; --m02-pw:13.91vw; --m02-ph:7.8vw; --m02-gap:1.95vw; --m02-radius:1.04vw; --m02-text-fs:15px; --m02-lgap:2.6vw; --m02-copy-top:13%; }
+}
+@media (max-width:600px){
+  /* 폰은 참고 사이트 비율 그대로면 한 줄에 안 들어가서 줄였다 — 390px 기준 글자 28 · 사진 84×48 */
+  .oa-m02{ --m02-fs:7.2vw; --m02-pw:21.6vw; --m02-ph:12.3vw; --m02-gap:2.6vw; --m02-radius:2.05vw; --m02-text-fs:14px; --m02-lgap:4.6vw; --m02-copy-top:17%; }   /* 폰 : 문구를 조금 아래로 */
+}
+
+.oa-m02__stage{
+  position:sticky;top:0;
+  height:calc(var(--m02-vh) * 100);
+  height:max(calc(var(--m02-vh) * 100), 100lvh);   /* 폰 : 주소창이 접혀 화면이 길어져도 아래가 비지 않게(가장 긴 화면 높이) */
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+  background:var(--m02-bg);
+}
+.oa-m02__title{
+  margin:0 !important;padding:0 20px !important;
+  display:flex;flex-direction:column;align-items:center;
+  font-size:var(--m02-fs) !important;font-weight:700 !important;line-height:1.3 !important;letter-spacing:-1px !important;
+  color:var(--m02-ink) !important;text-align:center;
+}
+/* 아임웹 테마가 제목 · 글자 굵기를 덮어쓰지 못하게 — 굵기 700 고정 */
+.oa-m02__title *{font-weight:700 !important;font-size:inherit !important;color:inherit !important}
+.oa-m02__line{display:block}
+.oa-m02__title{row-gap:var(--m02-lgap,0)}               /* 줄 사이 간격 — PC 0 · 태블릿 · 폰은 아래에서 넓힌다(사진끼리 붙지 않게) */
+.oa-m02__mask{display:inline-block;white-space:nowrap}
+.oa-m02__row{display:flex;align-items:center;justify-content:center;column-gap:.25em}
+.oa-m02__grp{display:flex;align-items:center}
+.oa-m02__word{display:block}
+.oa-m02__pic{
+  display:block;flex:none;position:relative;
+  width:var(--m02-pw);height:var(--m02-ph);
+  margin:0 var(--m02-gap);   /* 단어 ↔ 사진 간격은 사진 칸에 붙인다 — 사진이 닫혀 있으면 간격도 0 */
+  border-radius:var(--m02-radius);overflow:hidden;
+}
+.oa-m02__pic img{display:block;width:var(--m02-pw);height:100%;max-width:none;object-fit:cover}
+
+/* 새싹 사진 — 큰 원본을 작은 칸에서는 선반 · 새싹 쪽으로 당겨 보여 준다(1.92배).
+   확대되면서 1배로 풀려 사진 전체가 드러난다 */
+.oa-m02 .oa-m02__giveimg{transform-origin:50% 65.6%;transform:scale(var(--z,1.923))}
+
+/* 화면 전체로 커지는 상자 — JS 가 위치 · 크기를 매 프레임 정한다 */
+.oa-m02__zoom{
+  position:absolute;left:0;top:0;z-index:2;
+  overflow:hidden;visibility:hidden;
+}
+.oa-m02__zoom img{display:block;width:100%;height:100%;max-width:none;object-fit:cover}
+
+/* 문구 · 버튼 — 가운데 정렬 */
+.oa-m02__copy{
+  position:absolute;left:0;right:0;top:var(--m02-copy-top);z-index:3;
+  display:flex;flex-direction:column;align-items:center;
+  padding:0 20px;text-align:center;color:var(--m02-gb-ink);
+}
+.oa-m02 .oa-m02__copy-title{
+  margin:0 !important;
+  font-size:var(--m02-gb-fs) !important;font-weight:800 !important;line-height:1.2 !important;letter-spacing:-1px !important;
+  color:var(--m02-gb-ink) !important;
+}
+.oa-m02 .oa-m02__copy-text{
+  margin:14px 0 0 !important;
+  font-size:var(--m02-text-fs) !important;font-weight:500 !important;line-height:1.6 !important;letter-spacing:-.01em !important;
+  color:var(--m02-gb-sub) !important;word-break:keep-all;
+}
+
+/* 버튼 자리 — 사진 속 선반 아래 끝(사진 높이의 74%) + 24px, 가운데.
+   사진은 화면을 꽉 채우도록(cover) 잘리므로 두 경우 중 더 아래 값을 쓴다
+   · 화면이 사진보다 세로로 길 때 : 사진 높이 = 화면 높이 → 74%
+   · 화면이 사진보다 가로로 길 때 : 사진 높이 = 화면 폭 ÷ 1.768, 가운데 정렬 → 50% + 13.57vw */
+.oa-m02__cta{
+  position:absolute;left:0;right:0;z-index:3;
+  top:calc(max(74%, 50% + 13.57vw) + 24px);
+  display:flex;justify-content:center;padding:0 20px;
+}
+
+/* 버튼 — 글자 + 원 안의 화살표(공통 디자인) · 밝은 배경용 */
+.oa-m02 .oa-m02__more{
+  display:inline-flex;align-items:center;gap:16px;
+  color:var(--m02-gb-ink) !important;text-decoration:none !important;
+  font-size:16px;font-weight:500;line-height:1.1;letter-spacing:-.01em;
+  -webkit-tap-highlight-color:transparent;
+}
+.oa-m02__more-circle{
+  flex:none;width:48px;height:48px;border-radius:50%;
+  display:grid;place-items:center;border:1px solid currentColor;
+  transition:background-color .35s ease,border-color .35s ease,color .35s ease;
+}
+.oa-m02__more-circle svg{
+  width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;
+  transition:transform .35s ease;
+}
+.oa-m02__more:hover .oa-m02__more-circle,
+.oa-m02__more:focus-visible .oa-m02__more-circle{background-color:var(--m02-key);border-color:var(--m02-key);color:#fff}
+.oa-m02__more:hover .oa-m02__more-circle svg,
+.oa-m02__more:focus-visible .oa-m02__more-circle svg{transform:translateX(3px)}
+.oa-m02__more:focus-visible{outline:2px solid currentColor;outline-offset:6px}
+@media (max-width:1024px){
+  .oa-m02 .oa-m02__more{font-size:15px;gap:14px}
+  .oa-m02__more-circle{width:44px;height:44px}
+  .oa-m02 .oa-m02__copy-text{margin-top:12px !important}
+}
+
+/* 폰 : 1줄을 "오토알루미늄과의" / "거래[사진]는," 두 줄로 — 참고 사이트 모바일과 같은 방식(가림막 하나에 두 줄) */
+@media (max-width:600px){
+  .oa-m02__line--1 .oa-m02__row{flex-direction:column;row-gap:var(--m02-lgap)}
+}
+
+/* 움직임 — JS 가 준비되면(.is-ready) 처음 상태로 숨긴다 */
+.oa-m02.is-ready .oa-m02__mask{clip-path:inset(0 calc(var(--w,0) * 100%) 0 0)}
+.oa-m02.is-ready .oa-m02__pic{width:calc(var(--m02-pw) * var(--k,0));margin:0 calc(var(--m02-gap) * var(--k,0));opacity:var(--k,0)}
+.oa-m02.is-ready .oa-m02__copy,
+.oa-m02.is-ready .oa-m02__cta{opacity:0;visibility:hidden;pointer-events:none}
+
+/* 고정이 안 되는 화면(아임웹 틀 때문)에서 JS 가 대신 붙잡을 때 */
+.oa-m02.is-jspin .oa-m02__stage{position:relative;top:auto;will-change:transform}
+
+/* JS 가 없거나 움직임 줄이기(OS 설정) — 고정 없이 제목 → 사진 → 문구를 차례로 그냥 보여 준다 */
+.oa-m02:not(.is-ready){height:auto}
+.oa-m02:not(.is-ready) .oa-m02__stage{position:relative;height:auto;flex-direction:column;padding:120px 0 0}
+.oa-m02:not(.is-ready) .oa-m02__zoom{position:relative;visibility:visible;width:100%;height:auto;aspect-ratio:16/9;margin-top:80px}
+.oa-m02:not(.is-ready) .oa-m02__zoom img{--z:1}
+.oa-m02:not(.is-ready) .oa-m02__copy{position:relative;top:auto;padding:48px 20px 0}
+.oa-m02:not(.is-ready) .oa-m02__cta{position:relative;top:auto;padding:32px 20px 120px}
+</style>
+
+<script>
+(function () {
+  var sec = document.getElementById('oa-m02');
+  if (!sec || sec.__oaInit) return;
+  sec.__oaInit = true;
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  var stage = sec.querySelector('.oa-m02__stage');
+  var masks = sec.querySelectorAll('.oa-m02__mask');
+  var pics = sec.querySelectorAll('.oa-m02__pic');
+  var givePic = sec.querySelector('.oa-m02__pic--give');
+  var zoom = sec.querySelector('.oa-m02__zoom');
+  var zoomImg = zoom.querySelector('img');
+  var fades = sec.querySelectorAll('.oa-m02__copy, .oa-m02__cta');
+
+  /* 스크롤 길이(화면 높이 vh 기준) */
+  var P1 = 100;      /* 1단계 : 와이프 · 와이프 · 사진 벌어짐 · 멈춤 (25vh 씩) */
+  var HOLD1 = 50;    /* 사진이 커지기 전 더 멈추는 길이 — 늘리면 더 오래 멈춘다 */
+  var EX = 112.5;    /* 2단계 ④ 확대 — 한화오션 섹션 5% → 50% (250vh × 45%) */
+  var HOLD2 = 50;    /* 사진이 다 커지고 문구가 나오기 전 멈추는 길이 */
+  var TX = 125;      /* 2단계 ⑤ 문구 — 한화오션 섹션 50% → 100% − 화면 반 */
+  var HOLD3 = 40;    /* 문구 · 버튼이 다 나온 뒤 멈추는 길이 — 이 뒤에 M-03 이 덮기 시작 */
+  var COVER = 100;   /* M-03 이 위로 덮으며 올라오는 길이(M-03 코드가 자기 섹션을 화면 높이만큼 위로 당긴다) */
+  /* 고정 길이 = 위 숫자들의 합 — CSS 값을 따로 고치지 않아도 된다 */
+  sec.style.setProperty('--m02-run', P1 + HOLD1 + EX + HOLD2 + TX + HOLD3 + COVER);
+  var EX0 = P1 + HOLD1;              /* 확대 시작 */
+  var TX0 = EX0 + EX + HOLD2;        /* 문구 시작 */
+  var ZOOM0 = 1.923; /* 작은 칸에서 새싹 사진을 당겨 보이는 배율 */
+
+  /* 1단계 타임라인 — 참고 사이트 tlAbout 순서 · 길이(아래 문장 구간은 뺐다) */
+  var TL = [
+    { el: [masks[0]], prop: 'w', from: 0, to: .4 },   /* ① 1줄 와이프 */
+    { el: [masks[1]], prop: 'w', from: .4, to: .8 },  /* ② 2줄 와이프 */
+    { el: pics,       prop: 'k', from: .8, to: 1.2 }  /* ③ 사진 두 장 동시에 벌어짐 */
+  ];
+  var TOTAL = 1.6;                                   /* 1.2~1.6 = 완성된 모습으로 잠깐 멈춤 */
+  var SCRUB = 1.4;                                   /* 1단계만 스크롤을 따라붙는 시간(초) */
+
+  function power2Out(t) { return 1 - Math.pow(1 - t, 3); }
+  function power1Out(t) { return 1 - (1 - t) * (1 - t); }
+  function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+
+  /* 아임웹 틀의 overflow:hidden 은 sticky 를 막는다 → 같은 모양인 clip 으로 바꾼다 */
+  for (var a = sec.parentElement; a && a !== document.body; a = a.parentElement) {
+    var cs = getComputedStyle(a);
+    if (cs.overflowX === 'hidden' || cs.overflowY === 'hidden') a.style.overflow = 'clip';
+  }
+
+  /* 화면 높이 — 폭이 바뀔 때만(모바일 주소창이 줄었다 늘었다 해도 흔들리지 않게) */
+  var lastW = 0, vh = window.innerHeight / 100;
+  function measure() {
+    if (window.innerWidth === lastW) return;
+    lastW = window.innerWidth;
+    vh = window.innerHeight / 100;
+    sec.style.setProperty('--m02-vh', vh + 'px');
+  }
+
+  var cur = 0, target = 0, scrolled = 0, last = 0, raf = 0, jsPin = false;
+
+  function read() {
+    var r = sec.getBoundingClientRect();
+    var run = sec.offsetHeight - stage.offsetHeight;
+    scrolled = -r.top;                                /* 섹션 위가 화면 위를 지나간 거리(px) */
+    target = clamp(scrolled / (P1 * vh));
+    if (jsPin) {
+      stage.style.transform = 'translate3d(0,' + Math.max(0, Math.min(run, scrolled)) + 'px,0)';
+    } else if (scrolled > 20 && scrolled < run - 20 && Math.abs(stage.getBoundingClientRect().top) > 2) {
+      jsPin = true;                                  /* sticky 가 안 먹으면 JS 로 붙잡는다 */
+      sec.classList.add('is-jspin');
+      read();
+    }
+  }
+
+  /* 1단계 — 스크롤을 1.4초 따라붙는 값(cur)으로 그린다 */
+  function paintStep1(p) {
+    var t = p * TOTAL;
+    TL.forEach(function (s) {
+      var v = power2Out(clamp((t - s.from) / (s.to - s.from)));
+      var val = s.prop === 'w' ? 1 - v : v;          /* w = 아직 가려진 오른쪽 비율 */
+      for (var i = 0; i < s.el.length; i++) s.el[i].style.setProperty('--' + s.prop, val.toFixed(4));
+    });
+  }
+
+  /* 2단계 — 스크롤에 바로 묶어서 그린다(한화오션 scrub:true) */
+  function paintStep2() {
+    var e = clamp((scrolled - EX0 * vh) / (EX * vh));           /* ④ 확대 — 직선 */
+    var c = clamp((scrolled - TX0 * vh) / (TX * vh));           /* ⑤ 문구 */
+
+    if (e > 0) {
+      var sr = stage.getBoundingClientRect();
+      var pr = givePic.getBoundingClientRect();
+      var r0 = parseFloat(getComputedStyle(givePic).borderTopLeftRadius) || 0;
+      zoom.style.visibility = 'visible';
+      zoom.style.left = lerp(pr.left - sr.left, 0, e) + 'px';
+      zoom.style.top = lerp(pr.top - sr.top, 0, e) + 'px';
+      zoom.style.width = lerp(pr.width, sr.width, e) + 'px';
+      zoom.style.height = lerp(pr.height, sr.height, e) + 'px';
+      zoom.style.borderRadius = lerp(r0, 0, e) + 'px';
+      zoomImg.style.setProperty('--z', lerp(ZOOM0, 1, e).toFixed(4));
+      givePic.style.visibility = 'hidden';
+    } else {
+      zoom.style.visibility = 'hidden';
+      givePic.style.visibility = '';
+    }
+
+    var v = power1Out(c);
+    for (var i = 0; i < fades.length; i++) {          /* 문구 · 버튼 함께 */
+      var f = fades[i];
+      f.style.opacity = v.toFixed(4);
+      f.style.transform = 'translate3d(0,' + ((1 - v) * 10).toFixed(3) + '%,0)';
+      f.style.visibility = c > 0 ? 'visible' : 'hidden';
+      f.style.pointerEvents = c > .5 ? 'auto' : 'none';
+    }
+  }
+
+  function tick(now) {
+    raf = 0;
+    var dt = Math.min(.1, (now - last) / 1000 || 0);
+    last = now;
+    cur += (target - cur) * (1 - Math.exp(-dt / (SCRUB / 4)));
+    if (Math.abs(target - cur) < .0005) cur = target;
+    paintStep1(cur);
+    if (cur !== target) raf = requestAnimationFrame(tick);
+  }
+  function kick() {
+    read();
+    paintStep2();
+    if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); }
+  }
+
+  measure();
+  read();
+  cur = target;                                      /* 페이지를 중간에서 열어도 그 자리 모습부터 */
+  paintStep1(cur);
+  sec.classList.add('is-ready');
+  paintStep2();
+
+  window.addEventListener('scroll', kick, { passive: true });
+  window.addEventListener('resize', function () { measure(); kick(); });
+  window.addEventListener('load', kick);
+})();
+</script>
+
+<div class="pv after">다음 애니메이션 자리(미리보기용)</div>
+</body></html>

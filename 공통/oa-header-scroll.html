@@ -1,0 +1,54 @@
+<!-- ============================================================
+  오토알루미늄 상단바 — 아래로 스크롤하면 숨고, 위로 스크롤하면 나타남
+  · 아임웹 사이트 전체 "바디 코드" 맨 끝에 붙여 넣기 — 모든 페이지에 적용
+  · 동작 = hd-marinesolutiontech.com 상단바와 같다
+      아래로 → 숨김 / 위로 → 나타남 / 맨 위 → 항상 보임 · 0.3초 ease 로 위로 밀려 올라감
+  · 대상 = 아임웹 상단바 섹션(#doz_header_wrap 안의 ._fixed_header_section — PC · 모바일 둘 다)
+    아임웹이 스스로 고정(scrollToFixed)한 상단바를 위로 밀어 올리기만 한다 — 아임웹 설정은 그대로
+============================================================ -->
+<style>
+#doz_header_wrap ._fixed_header_section{
+  transition:transform .3s ease !important;
+}
+html.oa-header-hide #doz_header_wrap ._fixed_header_section{
+  transform:translate3d(0,calc(-100% - 10px),0) !important;   /* 그림자까지 화면 밖으로 */
+}
+@media (prefers-reduced-motion:reduce){
+  #doz_header_wrap ._fixed_header_section{transition:none !important}
+}
+</style>
+<script>
+(function () {
+  if (window.__oaHeaderScroll) return;           /* 두 번 붙여 넣어도 한 번만 */
+  window.__oaHeaderScroll = true;
+
+  var root = document.documentElement;
+  var lastY = scrollY(), ticking = false;
+
+  function scrollY() {
+    var y = window.pageYOffset || root.scrollTop || 0;
+    var max = Math.max(0, root.scrollHeight - window.innerHeight);
+    return Math.min(Math.max(y, 0), max);        /* 아이폰 맨 위 · 맨 아래 튕김은 무시 */
+  }
+
+  function update() {
+    ticking = false;
+    var y = scrollY();
+    var header = document.getElementById('doz_header_wrap');
+    var keyboard = header && header.contains(document.activeElement) && document.activeElement !== document.body;
+
+    if (y <= 0 || keyboard) root.classList.remove('oa-header-hide');   /* 맨 위 · 메뉴를 키보드로 쓰는 중 → 보임 */
+    else if (y > lastY) root.classList.add('oa-header-hide');          /* 아래로 → 숨김 */
+    else if (y < lastY) root.classList.remove('oa-header-hide');       /* 위로 → 나타남 */
+    lastY = y;
+  }
+
+  window.addEventListener('scroll', function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  }, { passive: true });
+  document.addEventListener('focusin', function (e) {
+    var header = document.getElementById('doz_header_wrap');
+    if (header && header.contains(e.target)) root.classList.remove('oa-header-hide');
+  });
+})();
+</script>

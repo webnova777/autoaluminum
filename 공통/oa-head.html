@@ -1,0 +1,121 @@
+<!-- ============================================================
+  오토알루미늄 공통 코드 ① — 아임웹 "헤더 코드"에 붙여 넣기
+  · 색 토큰 · "자세히 보기" 버튼 · 등장 모션(CSS)
+  · 글꼴은 아임웹 기본 설정(Pretendard)을 그대로 쓴다 — font-family 를 쓰지 않는다
+  · 등장 모션 값은 hd-marinesolutiontech.com 메인과 같다
+    (거리 80rem · 1초 · ease · 화면 75% 지점 · 0.15초 간격, rem = 화면 폭 비례)
+============================================================ -->
+<script>document.documentElement.classList.add('oa-motion');</script>
+<style>
+:root{
+  --oa-ink:#1a1a1a;          /* 검은색 텍스트 */
+  --oa-key:#EF3F3E;          /* 키컬러 */
+  --oa-white:#ffffff;
+  /* 참고 사이트의 rem(화면 폭 비례) 그대로 : 80rem 이동 거리 */
+  --oa-rise:4.16vw;          /* 1025px 이상 : 80 × 0.052vw */
+}
+@media (max-width:1024px){ :root{ --oa-rise:10.4vw; } }   /* 80 × 0.13vw */
+@media (max-width:600px){  :root{ --oa-rise:22.4vw; } }   /* 80 × 0.28vw */
+
+/* ── "자세히 보기" 버튼 ─────────────────────────────
+   <a class="oa-more" href="#">
+     <span class="oa-more__txt">자세히 보기</span>
+     <span class="oa-more__circle" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span>
+   </a>
+   어두운 배경 = 기본(흰색) · 밝은 배경 = class="oa-more oa-more--ink" */
+.oa-more{
+  display:inline-flex;align-items:center;gap:16px;
+  color:var(--oa-white);text-decoration:none;
+  font-size:16px;font-weight:500;line-height:1.1;letter-spacing:-.01em;
+  -webkit-tap-highlight-color:transparent;
+}
+.oa-more--ink{color:var(--oa-ink)}
+.oa-more__circle{
+  flex:none;width:48px;height:48px;border-radius:50%;
+  display:grid;place-items:center;
+  border:1px solid currentColor;
+  transition:background-color .35s ease,border-color .35s ease,color .35s ease;
+}
+.oa-more__circle svg{
+  width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;
+  stroke-linecap:round;stroke-linejoin:round;
+  transition:transform .35s ease;
+}
+.oa-more:hover .oa-more__circle,
+.oa-more:focus-visible .oa-more__circle{
+  background-color:var(--oa-key);border-color:var(--oa-key);color:var(--oa-white);
+}
+.oa-more:hover .oa-more__circle svg,
+.oa-more:focus-visible .oa-more__circle svg{transform:translateX(3px)}
+.oa-more:focus-visible{outline:2px solid currentColor;outline-offset:6px}
+@media (max-width:1024px){
+  .oa-more{font-size:15px;gap:14px}
+  .oa-more__circle{width:44px;height:44px}
+}
+
+/* ── 등장 모션 ① 메인 텍스트(첫 화면) ─────────────────
+   <div class="oa-intro">
+     <h1>
+       <span class="oa-line"><span>제목 첫 줄</span></span>   ← 줄마다 가림막 안에서 아래 → 위로 밀려 올라온다
+       <span class="oa-line"><span>제목 둘째 줄</span></span>
+     </h1>
+     <p class="oa-intro-up">설명 문장</p>                   ← 80rem 아래에서 올라온다
+     <div class="oa-intro-up">버튼</div>
+   </div>
+   페이지가 다 열리고 0.2초 뒤 함께 시작 */
+.oa-line{display:block}
+.oa-motion .oa-line{overflow:hidden}
+.oa-motion .oa-line>span{
+  display:block;opacity:0;transform:translateY(100%);
+  transition:transform 1s ease-out,opacity 1s ease;
+}
+.oa-motion .oa-intro-up{
+  opacity:0;transform:translate3d(0,var(--oa-rise),0);
+  transition:transform 1s ease-out,opacity 1s ease-out;
+}
+.oa-motion .oa-intro.is-active .oa-line>span,
+.oa-motion .oa-intro.is-active .oa-intro-up{opacity:1;transform:none}
+
+/* ── 등장 모션 ② 콘텐츠(스크롤) ─────────────────────
+   class="oa-reveal"              요소 하나가 통째로 올라온다
+   class="oa-reveal oa-each"      바로 아래 자식들이 0.15초씩 차례로 올라온다
+   부모 class="oa-cols-3" + 자식 class="oa-reveal"   3단 목록(줄마다 0 · 0.15 · 0.3초)
+   부모 class="oa-cols-2" + 자식 class="oa-reveal"   2단 목록(0 · 0.15초) */
+.oa-motion .oa-reveal:not(.oa-each),
+.oa-motion .oa-reveal.oa-each>*{
+  opacity:0;transform:translate3d(0,var(--oa-rise),0);
+  transition:transform 1s ease,opacity 1s ease;
+}
+.oa-motion .oa-reveal.is-active:not(.oa-each),
+.oa-motion .oa-reveal.oa-each.is-active>*{opacity:1;transform:none}
+
+.oa-reveal.oa-each>*:nth-child(2){transition-delay:.15s}
+.oa-reveal.oa-each>*:nth-child(3){transition-delay:.3s}
+.oa-reveal.oa-each>*:nth-child(4){transition-delay:.45s}
+.oa-reveal.oa-each>*:nth-child(5){transition-delay:.6s}
+.oa-reveal.oa-each>*:nth-child(6){transition-delay:.75s}
+.oa-reveal.oa-each>*:nth-child(7){transition-delay:.9s}
+.oa-reveal.oa-each>*:nth-child(8){transition-delay:1.05s}
+
+.oa-cols-3>.oa-reveal:nth-child(3n-1){transition-delay:.15s}
+.oa-cols-3>.oa-reveal:nth-child(3n){transition-delay:.3s}
+.oa-cols-2>.oa-reveal:nth-child(2n){transition-delay:.15s}
+@media (max-width:1024px){
+  .oa-cols-3>.oa-reveal:nth-child(3n-1),
+  .oa-cols-3>.oa-reveal:nth-child(3n){transition-delay:0s}
+  .oa-cols-3>.oa-reveal:nth-child(2n-1){transition-delay:.15s}
+  .oa-cols-3>.oa-reveal:nth-child(2n){transition-delay:.3s}
+}
+@media (max-width:600px){
+  .oa-cols-3>.oa-reveal:nth-child(n),
+  .oa-cols-2>.oa-reveal:nth-child(n){transition-delay:0s}
+}
+
+/* 움직임 줄이기(OS 설정)를 켠 사람에게는 바로 보여 준다 */
+@media (prefers-reduced-motion:reduce){
+  .oa-motion .oa-line>span,
+  .oa-motion .oa-intro-up,
+  .oa-motion .oa-reveal:not(.oa-each),
+  .oa-motion .oa-reveal.oa-each>*{opacity:1;transform:none;transition:none}
+}
+</style>

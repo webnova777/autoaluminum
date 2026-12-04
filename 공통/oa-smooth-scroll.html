@@ -1,0 +1,46 @@
+<script>
+/* ============================================================
+  오토알루미늄 스무스 스크롤 — 마우스 휠 스크롤을 부드럽게(Lenis)
+  · 아임웹 사이트 전체 "바디 코드" 맨 끝에 붙여 넣기 — 모든 페이지에 적용
+  · 스크립트 태그 하나로만 되어 있다 — CSS 와 Lenis 파일은 이 코드가 직접 넣는다
+  · 주의 : 주석에 꺾쇠괄호 태그 글자를 쓰면 아임웹이 진짜 태그로 읽어 코드가 깨진다
+  · 값 = hanwhaocean.com 과 같다 : 휠 한 번에 1초 동안 미끄러짐 · 처음 빠르고 끝에서 아주 천천히 멈춤
+  · 폰 · 태블릿 손가락 스크롤은 기기 원래 관성 그대로(한화오션과 같음)
+  · 팝업 · 메뉴처럼 안에서 따로 스크롤되는 칸은 그 칸이 먼저 굴러간다(allowNestedScroll)
+  · Lenis 1.3.27 (MIT) — cdn.jsdelivr.net
+============================================================ */
+(function () {
+  if (window.__oaSmooth) return;                             /* 두 번 붙여 넣어도 한 번만 */
+  window.__oaSmooth = true;
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;   /* 움직임 줄이기 → 원래 스크롤 */
+
+  var css = document.createElement('style');
+  css.textContent =
+    'html.lenis,html.lenis body{height:auto}' +
+    'html.lenis{scroll-behavior:auto!important}' +
+    '.lenis:not(.lenis-autoToggle).lenis-stopped{overflow:clip}' +
+    '.lenis [data-lenis-prevent]{overscroll-behavior:contain}' +
+    '.lenis.lenis-smooth iframe{pointer-events:none}';
+  document.head.appendChild(css);
+
+  function init() {
+    if (window.oaLenis || !window.Lenis) return;
+    window.oaLenis = new window.Lenis({
+      duration: 1,                                           /* 휠 한 번 = 1초 */
+      easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); },   /* 한화오션과 같은 곡선 */
+      smoothWheel: true,                                     /* 마우스 휠 · 트랙패드 */
+      syncTouch: false,                                      /* 손가락 스크롤은 기기 그대로 */
+      allowNestedScroll: true,                               /* 안에서 따로 스크롤되는 칸 먼저 */
+      anchors: true,                                         /* #링크도 부드럽게 */
+      autoRaf: true
+    });
+  }
+
+  if (window.Lenis) { init(); return; }
+  var s = document.createElement('script');
+  s.src = 'https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js';
+  s.async = true;
+  s.onload = init;                                           /* 파일을 다 받은 뒤 실행 */
+  document.head.appendChild(s);
+})();
+</script>

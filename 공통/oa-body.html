@@ -1,0 +1,90 @@
+<!-- ============================================================
+  오토알루미늄 공통 코드 ② — 아임웹 "바디 코드" 맨 끝에 붙여 넣기
+  · 등장 모션 실행 — 라이브러리 없이 순수 JS
+  · 콘텐츠 : 요소 위쪽이 (화면 위에서 75% + 60rem) 선에 닿으면 한 번만 켠다
+    = 참고 사이트 ScrollTrigger start "top-=60rem 75%" · once:true 와 같다
+  · 메인 텍스트 : 페이지가 다 열리고 0.2초 뒤 켠다(참고 사이트 loadedTime 200)
+============================================================ -->
+<script>
+(function () {
+  if (window.__oaMotion) return;            /* 두 번 붙여 넣어도 한 번만 */
+  window.__oaMotion = true;
+
+  var root = document.documentElement;
+  root.classList.add('oa-motion');
+
+  /* 참고 사이트의 rem 1개 = 화면 폭 × 0.052%(1025px↑) · 0.13%(601~1024) · 0.28%(600↓) */
+  function rem(n) {
+    var w = window.innerWidth;
+    return n * w * (w > 1024 ? 0.00052 : w > 600 ? 0.0013 : 0.0028);
+  }
+
+  /* ── 콘텐츠 등장 ──
+     시작선 = 화면 위에서 75% + 60rem. 요소 위쪽이 시작선보다 위로 오면 켠다.
+     빠르게 건너뛰어 이미 지나친 요소도 같이 켠다(안 켜진 채로 남지 않게) */
+  var items = [], line = 0, ticking = false;
+  function measure() {
+    line = window.innerHeight * 0.75 + rem(60);
+  }
+  function check() {
+    ticking = false;
+    if (!items.length) return;
+    items = items.filter(function (el) {
+      if (el.getBoundingClientRect().top <= line) {
+        el.classList.add('is-active');
+        return false;
+      }
+      return true;
+    });
+  }
+  function onScroll() {
+    if (!ticking) { ticking = true; requestAnimationFrame(check); }
+  }
+  function watch() {
+    items = Array.prototype.slice.call(document.querySelectorAll('.oa-reveal:not(.is-active)'));
+    measure();
+    check();
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  /* ── 메인 텍스트 등장 ── */
+  var loaded = false;
+  function intro() {
+    loaded = true;
+    setTimeout(function () {
+      document.querySelectorAll('.oa-intro:not(.is-active)').forEach(function (el) {
+        el.classList.add('is-active');
+      });
+    }, 200);
+  }
+
+  /* 폭이 바뀔 때만 다시 잰다(모바일 주소창 높이 변화는 무시) */
+  var lastW = window.innerWidth, t;
+  window.addEventListener('resize', function () {
+    if (window.innerWidth === lastW) return;
+    lastW = window.innerWidth;
+    clearTimeout(t);
+    t = setTimeout(watch, 150);
+  });
+
+  /* 아임웹이 나중에 그리는 위젯도 잡는다 */
+  if ('MutationObserver' in window) {
+    var mt;
+    new MutationObserver(function () {
+      clearTimeout(mt);
+      mt = setTimeout(function () { watch(); if (loaded) intro(); }, 100);
+    }).observe(document.body, { childList: true, subtree: true });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', watch);
+  } else {
+    watch();
+  }
+  if (document.readyState === 'complete') intro();
+  else window.addEventListener('load', intro);
+
+  /* 섹션 코드에서 다시 부를 때 : window.oaMotion.refresh() */
+  window.oaMotion = { refresh: function () { watch(); intro(); } };
+})();
+</script>
